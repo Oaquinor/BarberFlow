@@ -35,6 +35,20 @@ python -m scripts.seed_db --allow-demo-data
 
 El script solicita confirmación explícita, rechaza otros entornos y se niega a modificar un tenant de demostración existente.
 
+## El servidor responde, pero el inicio de sesión falla
+
+Una respuesta saludable de `/health` confirma conectividad con MySQL, pero no garantiza que el esquema esté actualizado. Si el login devuelve HTTP 500 y el registro del backend indica `Unknown column 'users.mfa_enabled'`, faltan migraciones.
+
+Desde `backend`, con el mismo entorno y `DATABASE_URL` que usa el servidor, ejecuta:
+
+```powershell
+python -m alembic current
+python -m alembic upgrade head
+python -m alembic current
+```
+
+Comprueba después el inicio de sesión real y la carga del panel en el navegador. En la reparación local del 28 de noviembre de 2026 se aplicaron las revisiones pendientes de `031_booking_questions` a `046_privileged_user_mfa` y se verificó el acceso del propietario en el puerto 8001. Ese puerto corresponde a la instancia local de prueba; el puerto predeterminado sigue siendo 8000.
+
 ## Pruebas
 
 Las pruebas de integración backend borran y recrean el esquema de `TEST_DATABASE_URL`. Usa una base MySQL desechable cuyo nombre termine en `_test`; nunca apuntes esta variable a datos que quieras conservar.
