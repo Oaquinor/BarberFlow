@@ -1,8 +1,10 @@
 const CACHE_PREFIX = 'kingflow-pwa-';
-const CACHE_NAME = `${CACHE_PREFIX}v87`;
+const CACHE_NAME = `${CACHE_PREFIX}v88`;
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
+  '/landing.html',
+  '/js/landing.js',
   '/onboarding.html',
   '/client.html',
   '/client-account.html',
@@ -12,7 +14,7 @@ const ASSETS_TO_CACHE = [
   '/offline.html',
   '/manifest.webmanifest',
   '/images/barbershop-hero.png',
-  '/css/tailwind.css?v=20261128-2',
+  '/css/tailwind.css?v=20261128-landing-1',
   '/js/main.js?v=20261128-tailwind-1',
   '/js/client-account.js?v=20261125-style-retention-1',
   '/js/security.js',

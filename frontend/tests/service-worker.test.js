@@ -48,8 +48,8 @@ test("pre-caches app shell and removes only KingFlow caches from older versions"
   let installPromise;
   worker.listeners.get("install")({ waitUntil(promise) { installPromise = promise; } });
   await installPromise;
-  assert.equal(worker.addedAssets[0].name, "kingflow-pwa-v87");
-  assert.ok(worker.addedAssets[0].assets.includes("/css/tailwind.css?v=20261128-2"));
+  assert.equal(worker.addedAssets[0].name, "kingflow-pwa-v88");
+  assert.ok(worker.addedAssets[0].assets.includes("/css/tailwind.css?v=20261128-landing-1"));
   assert.ok(worker.addedAssets[0].assets.includes("/js/main.js?v=20261128-tailwind-1"));
   assert.ok(worker.addedAssets[0].assets.includes("/js/client-account.js?v=20261125-style-retention-1"));
   assert.ok(worker.addedAssets[0].assets.includes("/js/client.js?v=20261125-workspace-flow-2"));
@@ -58,7 +58,7 @@ test("pre-caches app shell and removes only KingFlow caches from older versions"
   assert.ok(worker.addedAssets[0].assets.includes("/js/ui-feedback.js"));
   assert.ok(worker.addedAssets[0].assets.includes("/js/mfa-settings.js"));
   for (const asset of worker.addedAssets[0].assets) {
-    const relativePath = asset === "/" ? "index.html" : asset.slice(1).split("?", 1)[0];
+    const relativePath = asset === "/" ? "landing.html" : asset.slice(1).split("?", 1)[0];
     assert.ok(fs.existsSync(path.join(__dirname, "..", relativePath)), `${asset} must exist`);
   }
 

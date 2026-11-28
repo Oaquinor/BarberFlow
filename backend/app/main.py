@@ -104,8 +104,8 @@ def create_application() -> FastAPI:
 
     @application.get("/")
     async def root():
-        """Serve the frontend index.html."""
-        index_file = frontend_dir / "index.html"
+        """Serve the public product landing page."""
+        index_file = frontend_dir / "landing.html"
         if index_file.exists():
             return FileResponse(index_file)
         return {
