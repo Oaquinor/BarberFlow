@@ -18,6 +18,7 @@ async function loadRegistrationStatus() {
         `El registro activa el plan gratuito por ${days} ${days === 1 ? "día" : "días"}. Configurarás el negocio en el siguiente paso.`;
     }
     if (!status.registrations_enabled) {
+      if (form.dataset) form.dataset.registrationClosed = 'true';
       document.getElementById("registrationStatus").textContent = "El registro de nuevas barberías está temporalmente cerrado.";
       form.querySelectorAll("input, select, button").forEach((control) => { control.disabled = true; });
       return;
@@ -32,8 +33,15 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   result.textContent = "";
   button.disabled = true;
-  const fields = ["owner_first_name", "owner_last_name", "owner_email", "owner_password", "owner_phone", "barbershop_name", "barbershop_email", "barbershop_phone", "address_line1", "city", "state", "postal_code", "country", "timezone", "currency", "affiliate_code"];
+  const fields = ["owner_first_name", "owner_last_name", "owner_email", "owner_password", "owner_phone", "barbershop_name", "barbershop_email", "barbershop_phone", "address_line1", "currency", "affiliate_code"];
   const payload = Object.fromEntries(fields.map((name) => [name, document.getElementById(name).value.trim()]));
+  const location = window.KingFlowLocations?.getSelection();
+  if (!location) {
+    result.textContent = 'Selecciona el país, la provincia y la ciudad de tu barbería.';
+    button.disabled = false;
+    return;
+  }
+  Object.assign(payload, location);
   if (!payload.affiliate_code) delete payload.affiliate_code;
   try {
     const response = await fetch(`${apiRoot}/api/v1/saas/register`, {

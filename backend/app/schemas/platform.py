@@ -37,20 +37,34 @@ class TenantRegistrationRequest(BaseModel):
     address_line1: str = Field(..., min_length=3, max_length=255)
     city: str = Field(..., min_length=2, max_length=100)
     state: str = Field(..., min_length=2, max_length=100)
-    postal_code: str = Field(..., min_length=2, max_length=20)
+    postal_code: str = Field(default="", max_length=20)
     country: str = Field(..., min_length=2, max_length=100)
-    timezone: str = Field(..., min_length=3, max_length=50)
+    timezone: Optional[str] = Field(default=None, min_length=3, max_length=50)
+    location_country_code: Optional[str] = Field(default=None, pattern=r"^[A-Z]{2}$")
+    location_region_id: Optional[int] = Field(default=None, ge=0)
+    location_city_id: Optional[int] = Field(default=None, gt=0)
     currency: str = Field(..., pattern=r"^[A-Z]{3}$")
     affiliate_code: Optional[str] = Field(None, min_length=4, max_length=50)
 
     @field_validator("timezone")
     @classmethod
-    def validate_timezone(cls, value: str) -> str:
+    def validate_timezone(cls, value: Optional[str]) -> Optional[str]:
+        if value is None:
+            return None
         try:
             ZoneInfo(value)
         except (ZoneInfoNotFoundError, TypeError) as exc:
             raise ValueError("Select a valid IANA time zone") from exc
         return value
+
+    @model_validator(mode="after")
+    def validate_location_selection(self):
+        selected = [self.location_country_code, self.location_region_id, self.location_city_id]
+        if any(value is not None for value in selected) and not all(value is not None for value in selected):
+            raise ValueError("Selecciona el país, provincia y ciudad completos")
+        if self.location_country_code is None and self.timezone is None:
+            raise ValueError("La ubicación del negocio es necesaria para determinar su hora local")
+        return self
 
     @field_validator("affiliate_code", mode="before")
     @classmethod

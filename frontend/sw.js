@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'kingflow-pwa-';
-const CACHE_NAME = `${CACHE_PREFIX}v88`;
+const CACHE_NAME = `${CACHE_PREFIX}v89`;
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -23,7 +23,8 @@ const ASSETS_TO_CACHE = [
   '/js/account-security.js',
   '/js/mfa-settings.js',
   '/js/ui-feedback.js',
-  '/js/signup.js',
+  '/js/signup.js?v=20261128-locations-1',
+  '/js/signup-locations.js?v=20261128-1',
   '/js/password-reset.js',
   '/js/admin.js',
   '/js/onboarding.js',

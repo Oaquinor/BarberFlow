@@ -39,6 +39,7 @@ test("signup omits an empty optional affiliate code", async () => {
       KINGFLOW_CONFIG: { apiBaseUrl: "http://localhost:8000" },
       location: { origin: "http://localhost:3000", replace: (url) => redirects.push(url) },
       KingFlowAuth: { setTokens() {} },
+      KingFlowLocations: { getSelection: () => ({ country: values.country, state: values.state, city: values.city, location_country_code: 'DO', location_region_id: 2499228, location_city_id: 34820 }) },
     },
     document: {
       getElementById(id) {
@@ -59,6 +60,9 @@ test("signup omits an empty optional affiliate code", async () => {
   await form.listeners.submit({ preventDefault() {} });
 
   assert.equal(Object.hasOwn(requestBody, "affiliate_code"), false);
+  assert.equal(Object.hasOwn(requestBody, "timezone"), false);
+  assert.equal(Object.hasOwn(requestBody, "postal_code"), false);
+  assert.equal(requestBody.location_country_code, 'DO');
   assert.deepEqual(redirects, ["/onboarding.html"]);
   assert.equal(result.textContent, "");
 });

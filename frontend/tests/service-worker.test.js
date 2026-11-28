@@ -48,7 +48,7 @@ test("pre-caches app shell and removes only KingFlow caches from older versions"
   let installPromise;
   worker.listeners.get("install")({ waitUntil(promise) { installPromise = promise; } });
   await installPromise;
-  assert.equal(worker.addedAssets[0].name, "kingflow-pwa-v88");
+  assert.equal(worker.addedAssets[0].name, "kingflow-pwa-v89");
   assert.ok(worker.addedAssets[0].assets.includes("/css/tailwind.css?v=20261128-landing-1"));
   assert.ok(worker.addedAssets[0].assets.includes("/js/main.js?v=20261128-tailwind-1"));
   assert.ok(worker.addedAssets[0].assets.includes("/js/client-account.js?v=20261125-style-retention-1"));

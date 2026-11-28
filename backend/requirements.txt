@@ -36,3 +36,6 @@ mypy==2.4.1
 
 # Utilities
 python-dateutil==2.8.2
+
+# Automatic shop timezone from the selected city coordinates
+tzfpy==2.1.2

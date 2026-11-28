@@ -960,6 +960,11 @@ def register_tenant(
     db: Session = Depends(get_db),
 ):
     """Atomically register a barber shop owner, the tenant and a free subscription."""
+    if data.location_country_code is not None:
+        from app.services.location_catalog import resolve
+        location = resolve(data.location_country_code, data.location_region_id, data.location_city_id)
+        data = data.model_copy(update=location)
+
     platform_settings = _lock_platform_settings(db)
     if not platform_settings.registrations_enabled:
         raise HTTPException(status_code=503, detail="El registro de nuevas barberías está temporalmente cerrado")

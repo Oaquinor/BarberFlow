@@ -38,3 +38,6 @@ router.include_router(expenses.router)
 router.include_router(client_accounts.router)
 router.include_router(style_passport.client_router)
 router.include_router(style_passport.staff_router)
+
+from app.api.v1 import locations
+router.include_router(locations.router)
